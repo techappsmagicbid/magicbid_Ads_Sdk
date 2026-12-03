@@ -1,0 +1,12 @@
+# Changelog
+
+## [0.1.0] - 2026-12-03
+
+First standalone release of the MagicBid Ads Unity package (moved out of the Magic Link / Dot Connect project).
+
+- C# API: `MagicBidAds.Initialize`, `MagicBidInterstitialAd`, `MagicBidRewardedAd`, `MagicBidBannerAd`, consent.
+- Android native core (Java): waterfall per request, Unity Ads first, Magnite second.
+- Magnite via Magnite In-App SDK `com.magnite.sdk:ads-sdk:1.0.3` (App ID per app, optional ad tags).
+- App settings: `magic_link` (Unity Game ID 5958204, Magnite App ID 656001).
+- Test switch `MAGNITE_ONLY_TEST` (Development Builds only) is **off** in this release.
+- iOS: Unity Ads path present; Magnite on iOS is still a placeholder.

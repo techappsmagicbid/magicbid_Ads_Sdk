@@ -1,0 +1,30 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.magicbid.ads'
+    compileSdkVersion 36
+
+    defaultConfig {
+        minSdkVersion 23
+        targetSdkVersion 36
+        // Travels with this module into the game's release build, so R8 keeps the
+        // entry point that C# calls by name. No edits to the game's ProGuard file needed.
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // compileOnly: the host already ships Unity Ads (Unity: com.unity.ads package;
+    // Flutter/native: their own dependency). The core reuses that copy, so there
+    // are never two Unity Ads SDKs in one build.
+    compileOnly 'com.unity3d.ads:unity-ads:4.19.0'
+
+    // Magnite demand: Magnite In-App SDK (Maven Central). Pinned to the latest release
+    // (1.0.3, Nov 2026) rather than Magnite's suggested 1.0.+ so builds are repeatable.
+    implementation 'com.magnite.sdk:ads-sdk:1.0.3'
+}
