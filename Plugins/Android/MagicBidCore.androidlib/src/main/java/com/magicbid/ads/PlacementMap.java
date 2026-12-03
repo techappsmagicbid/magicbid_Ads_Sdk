@@ -42,8 +42,7 @@ final class PlacementMap {
      * false = normal waterfall: Unity first, Magnite as fallback.
      * Release builds ignore this (testMode is false there).
      */
-    static final boolean MAGNITE_ONLY_TEST = false;
-
+    static final boolean MAGNITE_ONLY_TEST = true;
     // ---- Magic Link: Magnite In-App SDK ----
     /** Magnite App ID from onboarding (DV+ site 656001, "Dotconnect"). */
     private static final String MAGNITE_APP_ID = "656001";
