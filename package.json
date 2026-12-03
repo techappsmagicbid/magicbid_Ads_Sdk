@@ -1,6 +1,6 @@
 {
   "name": "com.magicbid.ads",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "MagicBid Ads",
   "description": "MagicBid wrapper ads SDK for Unity. One API for interstitial, rewarded and banner ads; the native core runs a waterfall: Unity Ads first, Magnite (Magnite In-App SDK) as fallback.",
   "unity": "2022.3",
