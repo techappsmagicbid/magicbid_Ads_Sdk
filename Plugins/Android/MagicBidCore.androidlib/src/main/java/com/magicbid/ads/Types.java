@@ -13,9 +13,7 @@ import java.util.Set;
 
 enum AdFormat {
     INTERSTITIAL("interstitial"), REWARDED("rewarded"), BANNER("banner"), NATIVE("native");
-
     final String wire;
-
     AdFormat(String wire) { this.wire = wire; }
 
     static AdFormat fromWire(String s) {
@@ -53,7 +51,6 @@ final class NetworkError {
 
 final class BannerSize {
     final int width, height;
-
     BannerSize(int width, int height) {
         this.width = width;
         this.height = height;

@@ -1,5 +1,4 @@
 package com.magicbid.ads;
-
 import android.app.Activity;
 import android.content.Context;
 import android.view.View;
@@ -26,15 +25,11 @@ final class UnityAdapter implements AdNetworkAdapter {
 
     private volatile boolean initialized = false;
     private Context appContext;
-
     @Override public String name() { return "unity"; }
-
     @Override public Set<AdFormat> supportedFormats() {
         return EnumSet.of(AdFormat.INTERSTITIAL, AdFormat.REWARDED, AdFormat.BANNER);
     }
-
     @Override public boolean isInitialized() { return initialized; }
-
     @Override
     public void initialize(Context context, NetworkConfig config, final InitCallback callback) {
         appContext = context.getApplicationContext();

@@ -36,13 +36,12 @@ final class PlacementMap {
     private PlacementMap() {}
 
     // ---- TEST SWITCHES (only ever used when testMode is true = Development Build) ----
-
     /**
      * true  = skip Unity Ads completely; every ad request goes to Magnite (In-App SDK).
      * false = normal waterfall: Unity first, Magnite as fallback.
      * Release builds ignore this (testMode is false there).
      */
-    static final boolean MAGNITE_ONLY_TEST = true;
+    static final boolean MAGNITE_ONLY_TEST = false;
     // ---- Magic Link: Magnite In-App SDK ----
     /** Magnite App ID from onboarding (DV+ site 656001, "Dotconnect"). */
     private static final String MAGNITE_APP_ID = "656001";
@@ -50,7 +49,6 @@ final class PlacementMap {
     private static final String TAG_INTERSTITIAL = "MagicLinkInterstitial";
     private static final String TAG_REWARDED = "MagicLinkRewarded";
     private static final String TAG_BANNER = "MagicLinkBanner";
-
 
     /**
      * v1: bundled config, one entry per MagicBid app key.
@@ -68,7 +66,6 @@ final class PlacementMap {
             networks.put("unity", new NetworkConfig("5958204", testMode));
             // Magnite In-App SDK: only the Magnite App ID is needed (656001).
             networks.put("magnite", new NetworkConfig(MAGNITE_APP_ID, testMode));
-
             Map<String, PlacementConfig> placements = new HashMap<>();
             placements.put("mb_interstitial", new PlacementConfig(AdFormat.INTERSTITIAL,
                     steps("unity", "Interstitial_Android", "magnite", TAG_INTERSTITIAL)));
