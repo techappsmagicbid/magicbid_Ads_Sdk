@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] - 2026-12-09
+
+- Development Builds: Magnite requests ask for test ads (`AdPreferences.setTestMode(true)`).
+- Development Builds: Unity Ads paused again (`MAGNITE_ONLY_TEST = true`) so every request goes to Magnite.
+- Release builds unchanged: no test ads, normal order Unity Ads → Magnite.
+
 ## [0.1.0] - 2026-12-03
 
 First standalone release of the MagicBid Ads Unity package (moved out of the Magic Link / Dot Connect project).

@@ -3,7 +3,6 @@ apply plugin: 'com.android.library'
 android {
     namespace 'com.magicbid.ads'
     compileSdkVersion 36
-
     defaultConfig {
         minSdkVersion 23
         targetSdkVersion 36

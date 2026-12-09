@@ -22,7 +22,6 @@ import java.util.Set;
 final class MediationManager {
 
     interface ViewAttach { void attach(LoadedViewAd ad); }
-
     private final EventSink sink;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Map<String, AdNetworkAdapter> adapters = new LinkedHashMap<>();

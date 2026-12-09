@@ -36,23 +36,21 @@ import java.util.Set;
 final class MagniteAdapter implements AdNetworkAdapter {
 
     private static final long INIT_TIMEOUT_MS = 10_000;
-
     private volatile boolean initialized = false;
+    /** true only in Development Builds: Magnite requests ask for test ads. */
+    private volatile boolean testMode = false;
     private Context appContext;
     private Boolean pendingGdpr;
     private Boolean pendingCcpaOptOut;
-
     @Override public String name() { return "magnite"; }
-
     @Override public Set<AdFormat> supportedFormats() {
         return EnumSet.of(AdFormat.INTERSTITIAL, AdFormat.REWARDED, AdFormat.BANNER);
     }
-
     @Override public boolean isInitialized() { return initialized; }
-
     @Override
     public void initialize(Context context, NetworkConfig config, final InitCallback callback) {
         appContext = context.getApplicationContext();
+        testMode = config.testMode;
         if (config.appId == null || config.appId.isEmpty() || config.appId.startsWith("YOUR_")) {
             callback.onDone(false);
             return;
@@ -168,9 +166,12 @@ final class MagniteAdapter implements AdNetworkAdapter {
         }
     }
 
-    private static AdPreferences prefsFor(String adTag) {
+    private AdPreferences prefsFor(String adTag) {
         AdPreferences prefs = new AdPreferences();
         if (adTag != null && !adTag.isEmpty()) prefs.setAdTag(adTag);
+        // Development Builds only: ask Magnite for test ads (AdPreferences.setTestMode,
+        // present in ads-sdk 1.0.3 but not described in Magnite's public guide).
+        if (testMode) prefs.setTestMode(true);
         return prefs;
     }
 
