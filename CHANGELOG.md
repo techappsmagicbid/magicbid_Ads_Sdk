@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-10
+
+- Diagnostic: in Development Builds with `MAGNITE_ONLY_TEST`, Magnite uses its demo App ID `123`
+  (from Magnite's sample app) instead of `656001` (`USE_MAGNITE_DEMO_APP_ID = true`).
+- Release builds and the normal Unity → Magnite order still use App ID `656001`.
+
 ## [0.3.0] - 2026-12-09
 
 - Development Builds: Magnite requests ask for test ads (`AdPreferences.setTestMode(true)`).

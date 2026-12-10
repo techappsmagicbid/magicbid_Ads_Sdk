@@ -45,6 +45,14 @@ final class PlacementMap {
     // ---- Magic Link: Magnite In-App SDK ----
     /** Magnite App ID from onboarding (DV+ site 656001, "Dotconnect"). */
     private static final String MAGNITE_APP_ID = "656001";
+    /**
+     * Diagnostic (Development Builds + MAGNITE_ONLY_TEST only): use Magnite's demo App ID
+     * from their official sample app ("123") instead of 656001. If ads show with "123" but
+     * not with 656001, the problem is our App ID / its setup at Magnite. Release builds and
+     * the normal waterfall always use MAGNITE_APP_ID.
+     */
+    static final boolean USE_MAGNITE_DEMO_APP_ID = true;
+    private static final String MAGNITE_DEMO_APP_ID = "123";
     /** Magnite ad tags: free-text labels (English letters only) shown in Magnite reports. */
     private static final String TAG_INTERSTITIAL = "MagicLinkInterstitial";
     private static final String TAG_REWARDED = "MagicLinkRewarded";
@@ -57,7 +65,8 @@ final class PlacementMap {
      */
     static SdkConfig load(String appKey, boolean testMode) {
         if ("magic_link".equals(appKey) && testMode && MAGNITE_ONLY_TEST) {
-            android.util.Log.w("MagicBidAds", "MAGNITE-ONLY TEST MODE: Unity Ads skipped (Magnite In-App SDK, app 656001)");
+            android.util.Log.w("MagicBidAds", "MAGNITE-ONLY TEST MODE: Unity Ads skipped (Magnite In-App SDK, app "
+                    + (USE_MAGNITE_DEMO_APP_ID ? MAGNITE_DEMO_APP_ID + " = Magnite demo ID" : MAGNITE_APP_ID) + ")");
             return magniteOnlyTestConfig(testMode);
         }
         if ("magic_link".equals(appKey)) {
@@ -82,7 +91,8 @@ final class PlacementMap {
     /** Development-build test config: Magnite is the only network. */
     private static SdkConfig magniteOnlyTestConfig(boolean testMode) {
         Map<String, NetworkConfig> networks = new HashMap<>();
-        networks.put("magnite", new NetworkConfig(MAGNITE_APP_ID, testMode));
+        networks.put("magnite", new NetworkConfig(
+                USE_MAGNITE_DEMO_APP_ID ? MAGNITE_DEMO_APP_ID : MAGNITE_APP_ID, testMode));
 
         Map<String, PlacementConfig> placements = new HashMap<>();
         placements.put("mb_interstitial", new PlacementConfig(AdFormat.INTERSTITIAL, steps("magnite", TAG_INTERSTITIAL)));
